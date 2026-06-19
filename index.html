@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atreyee Datta — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16201F;
+    --parchment:#F6F0E4;
+    --parchment-deep:#EDE4D2;
+    --clay:#B5562C;
+    --clay-deep:#8F4220;
+    --sage:#7A8C7A;
+    --line:#C9BFA8;
+    --panel:#1C2B2D;
+    --panel-text:#F6F0E4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+
+  /* ---- header / nav ---- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,240,228,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem;letter-spacing:0.01em;}
+  .navlinks{display:flex;gap:28px;font-size:0.85rem;font-weight:500;letter-spacing:0.02em;text-transform:uppercase;}
+  .navlinks a{opacity:0.7;transition:opacity .2s;}
+  .navlinks a:hover{opacity:1;color:var(--clay);}
+  .navlinks .cta{
+    background:var(--clay);color:var(--parchment);
+    padding:8px 18px;border-radius:2px;opacity:1;
+  }
+  .navlinks .cta:hover{background:var(--clay-deep);}
+
+  /* ---- hero ---- */
+  .hero{padding:96px 0 64px;position:relative;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.3fr 0.9fr;gap:56px;align-items:end;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--clay-deep);margin-bottom:18px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:24px;height:1px;background:var(--clay);display:inline-block;}
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:clamp(2.6rem,5.2vw,4.4rem);
+    line-height:1.02;
+    letter-spacing:-0.01em;
+  }
+  h1 em{font-style:italic;font-weight:400;color:var(--clay-deep);}
+  .hero-sub{
+    margin-top:22px;font-size:1.08rem;color:#3c4a48;max-width:480px;line-height:1.6;
+  }
+  .hero-actions{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-size:0.88rem;font-weight:600;padding:13px 24px;border-radius:2px;
+    display:inline-flex;align-items:center;gap:8px;transition:all .2s;border:1px solid var(--ink);
+  }
+  .btn-primary{background:var(--ink);color:var(--parchment);}
+  .btn-primary:hover{background:var(--clay-deep);border-color:var(--clay-deep);}
+  .btn-ghost{background:transparent;color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink);color:var(--parchment);}
+
+  .hero-card{
+    background:var(--panel);color:var(--panel-text);
+    border-radius:4px;padding:32px;
+    font-family:'JetBrains Mono',monospace;
+    position:relative;
+  }
+  .hero-portrait{
+    display:flex;align-items:center;gap:16px;margin-bottom:24px;
+  }
+  .hero-portrait img{
+    width:64px;height:64px;border-radius:3px;object-fit:cover;
+    border:1px solid rgba(246,240,228,0.25);filter:saturate(0.92);
+  }
+  .hero-portrait .name-stamp{font-family:'Fraunces',serif;font-size:1.05rem;color:#fff;line-height:1.2;}
+  .hero-portrait .name-stamp span{display:block;font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--clay);letter-spacing:0.08em;text-transform:uppercase;margin-top:4px;}
+  .hero-card .role{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:#9fb0ac;margin-bottom:4px;}
+  .hero-card .org{font-family:'Fraunces',serif;font-size:1.4rem;font-style:italic;margin-bottom:18px;color:#fff;}
+  .hero-card .divider{height:1px;background:rgba(246,240,228,0.18);margin:18px 0;}
+  .hero-card dl{display:flex;justify-content:space-between;font-size:0.8rem;padding:7px 0;border-bottom:1px dashed rgba(246,240,228,0.14);}
+  .hero-card dl:last-of-type{border-bottom:none;}
+  .hero-card dt{color:#9fb0ac;}
+  .hero-card dd{color:var(--clay);font-weight:700;}
+
+  /* ---- ledger strip (signature element) ---- */
+  .ledger{
+    background:var(--panel);color:var(--panel-text);
+    padding:48px 0;
+  }
+  .ledger-title{
+    font-family:'JetBrains Mono',monospace;font-size:0.78rem;
+    letter-spacing:0.12em;text-transform:uppercase;color:#9fb0ac;margin-bottom:28px;
+  }
+  .ledger-table{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;}
+  .ledger-table tr{border-bottom:1px dashed rgba(246,240,228,0.18);}
+  .ledger-table tr:last-child{border-bottom:none;}
+  .ledger-table td{padding:16px 8px;font-size:0.92rem;vertical-align:baseline;}
+  .ledger-table td.metric{
+    font-family:'Fraunces',serif;font-size:1.7rem;font-weight:600;color:var(--clay);
+    width:140px;white-space:nowrap;
+  }
+  .ledger-table td.desc{color:#dfe6e2;line-height:1.5;}
+  .ledger-table td.tag{
+    text-align:right;font-size:0.68rem;color:#7c8d89;text-transform:uppercase;
+    letter-spacing:0.08em;white-space:nowrap;
+  }
+
+  /* ---- sections ---- */
+  section{padding:80px 0;}
+  .section-head{display:flex;align-items:baseline;gap:18px;margin-bottom:44px;}
+  .section-num{font-family:'JetBrains Mono',monospace;color:var(--clay);font-size:0.85rem;}
+  .section-title{font-family:'Fraunces',serif;font-size:2rem;font-weight:500;}
+  .section-line{flex:1;height:1px;background:var(--line);}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:0.9fr 1.6fr;gap:56px;}
+  .about-grid p{color:#3c4a48;font-size:1.02rem;line-height:1.75;margin-bottom:16px;}
+  .skill-cloud{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;}
+  .skill-pill{
+    border:1px solid var(--line);padding:7px 14px;border-radius:20px;
+    font-size:0.82rem;color:#3c4a48;background:rgba(255,255,255,0.4);
+  }
+  .skill-group-label{
+    font-family:'JetBrains Mono',monospace;font-size:0.72rem;text-transform:uppercase;
+    letter-spacing:0.1em;color:var(--clay-deep);margin:22px 0 10px;
+  }
+  .skill-group-label:first-child{margin-top:0;}
+
+  /* experience */
+  .job{
+    display:grid;grid-template-columns:220px 1fr;gap:40px;
+    padding:32px 0;border-top:1px solid var(--line);
+  }
+  .job:first-of-type{border-top:none;}
+  .job-meta .job-org{font-family:'Fraunces',serif;font-size:1.3rem;font-style:italic;margin-bottom:4px;}
+  .job-meta .job-role{font-weight:600;font-size:0.95rem;margin-bottom:4px;}
+  .job-meta .job-date{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--sage);}
+  .job-body ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .job-body li{
+    padding-left:20px;position:relative;color:#33403e;font-size:0.96rem;line-height:1.6;
+  }
+  .job-body li::before{
+    content:'—';position:absolute;left:0;color:var(--clay);font-weight:700;
+  }
+  .job-body strong{color:var(--ink);font-weight:700;}
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .proj-card{background:var(--parchment);padding:28px 24px;}
+  .proj-year{font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:var(--clay-deep);margin-bottom:10px;}
+  .proj-card h4{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:600;margin-bottom:12px;line-height:1.3;}
+  .proj-card p{font-size:0.88rem;color:#3c4a48;line-height:1.55;}
+
+  /* education + certs */
+  .ed-cert-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;}
+  .ed-row{display:grid;grid-template-columns:auto 1fr auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline;}
+  .ed-row:last-child{border-bottom:none;}
+  .ed-year{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--sage);white-space:nowrap;}
+  .ed-deg{font-size:0.92rem;}
+  .ed-deg .ed-school{display:block;font-size:0.8rem;color:var(--sage);margin-top:2px;}
+  .ed-score{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--clay-deep);font-size:0.9rem;}
+
+  .cert-item{
+    display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);
+  }
+  .cert-item:last-child{border-bottom:none;}
+  .cert-mark{
+    width:8px;height:8px;border-radius:50%;background:var(--clay);margin-top:6px;flex-shrink:0;
+  }
+  .cert-item p{font-size:0.9rem;color:#33403e;line-height:1.5;}
+  .cert-item strong{display:block;color:var(--ink);font-size:0.92rem;margin-bottom:2px;}
+
+  /* contact / footer */
+  footer{
+    background:var(--panel);color:var(--panel-text);padding:80px 0 40px;
+  }
+  .footer-title{
+    font-family:'Fraunces',serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:500;
+    max-width:560px;line-height:1.15;margin-bottom:32px;
+  }
+  .footer-title em{font-style:italic;color:var(--clay);}
+  .contact-row{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:56px;}
+  .contact-pill{
+    border:1px solid rgba(246,240,228,0.25);padding:14px 22px;border-radius:2px;
+    font-family:'JetBrains Mono',monospace;font-size:0.86rem;display:flex;align-items:center;gap:10px;
+    transition:all .2s;
+  }
+  .contact-pill:hover{border-color:var(--clay);background:rgba(181,86,44,0.12);}
+  .foot-bottom{
+    display:flex;justify-content:space-between;align-items:center;
+    border-top:1px solid rgba(246,240,228,0.15);padding-top:24px;
+    font-size:0.78rem;color:#8a9b96;flex-wrap:wrap;gap:10px;
+  }
+
+  /* responsive */
+  @media (max-width: 860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .job{grid-template-columns:1fr;gap:14px;}
+    .proj-grid{grid-template-columns:1fr;}
+    .ed-cert-grid{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+    .ledger-table td.tag{display:none;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+
+  /* focus visibility */
+  a:focus-visible, .btn:focus-visible{outline:2px solid var(--clay);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">Atreyee Datta</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact" class="cta">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Account Management · Hospitality Operations</div>
+      <h1>Turning guest<br>complaints into <em>repeat<br>business.</em></h1>
+      <p class="hero-sub">I manage hospitality account portfolios end to end — operations, escalations, stakeholder relationships and B2B growth — and back every decision with the numbers. PGDM in Finance, B.Sc in Mathematics, and a year of proof that the two combine well.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Get in touch →</a>
+        <a href="#experience" class="btn btn-ghost">See the work</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-portrait">
+        <img src="data:image/jpeg;base64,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" alt="Atreyee Datta">
+        <div class="name-stamp">Atreyee Datta<span>Verified Profile</span></div>
+      </div>
+      <div class="role">Currently</div>
+      <div class="org">Service Specialist, PRISM (OYO)</div>
+      <div class="divider"></div>
+      <dl><dt>Portfolio NRV</dt><dd>₹37.2L+</dd></dl>
+      <dl><dt>Accounts managed</dt><dd>14+</dd></dl>
+      <dl><dt>Calling conversion</dt><dd>40%+</dd></dl>
+      <dl><dt>-ve reviews (OTA)</dt><dd>30% → 10%</dd></dl>
+    </div>
+  </div>
+</section>
+
+<div class="ledger">
+  <div class="wrap">
+    <div class="ledger-title">// The Ledger — what changed under my management</div>
+    <table class="ledger-table">
+      <tr>
+        <td class="metric">10% → 4%</td>
+        <td class="desc">Negative review rate across the core portfolio, driven by Root Cause Analysis on recurring guest complaints.</td>
+        <td class="tag">Guest Experience</td>
+      </tr>
+      <tr>
+        <td class="metric">30% → 10%</td>
+        <td class="desc">OTA negative review rate across 12+ online platforms, stabilizing account health at scale.</td>
+        <td class="tag">OTA Management</td>
+      </tr>
+      <tr>
+        <td class="metric">40%+</td>
+        <td class="desc">Arrival Calling conversion rate after I owned and re-optimized the guest engagement funnel.</td>
+        <td class="tag">Funnel Ownership</td>
+      </tr>
+      <tr>
+        <td class="metric">30+</td>
+        <td class="desc">Travel agent partnerships built from scratch, opening repeat-business and offline revenue channels.</td>
+        <td class="tag">B2B Growth</td>
+      </tr>
+      <tr>
+        <td class="metric">1st</td>
+        <td class="desc">OYO Business Accelerator (OBA) rating conversion secured in the Goa hub — a brand-standards first for the region.</td>
+        <td class="tag">Hub Milestone</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <div class="skill-group-label">Soft skills</div>
+        <div class="skill-cloud">
+          <span class="skill-pill">Account Management</span>
+          <span class="skill-pill">Stakeholder Management</span>
+          <span class="skill-pill">Root Cause Analysis</span>
+          <span class="skill-pill">B2B Sales Strategy</span>
+          <span class="skill-pill">Conflict Resolution</span>
+          <span class="skill-pill">Lead Generation</span>
+        </div>
+        <div class="skill-group-label">Technical & analytical</div>
+        <div class="skill-cloud">
+          <span class="skill-pill">Excel</span>
+          <span class="skill-pill">SQL</span>
+          <span class="skill-pill">Spreadsheet Modeling</span>
+          <span class="skill-pill">Financial Analysis</span>
+          <span class="skill-pill">Quantitative Modeling</span>
+          <span class="skill-pill">Canva</span>
+        </div>
+        <div class="skill-group-label">Platforms</div>
+        <div class="skill-cloud">
+          <span class="skill-pill">CRS</span>
+          <span class="skill-pill">Cerebrum</span>
+          <span class="skill-pill">Lifeline</span>
+          <span class="skill-pill">Revenue Management Systems</span>
+        </div>
+      </div>
+      <div>
+        <p>I'm a results-driven management professional with a foundation in account management, operational excellence and stakeholder engagement, built inside the hospitality sector at PRISM (the parent company of OYO).</p>
+        <p>My work sits at the intersection of relationships and numbers: I manage high-value portfolios, resolve guest escalations, and run the Root Cause Analyses that actually fix recurring problems instead of patching them — while also reading the financials closely enough to know which fixes are worth the effort.</p>
+        <p>That dual lens comes from training as much as experience. A PGDM in Finance (Goa Institute of Management) and a B.Sc (Hons.) in Mathematics from Jadavpur University sit underneath everything — including academic work in DCF valuation, derivatives pricing, and sector analysis using Porter's Five Forces.</p>
+        <p>Before PRISM, I spent a summer at the Indian School of Business's BIPP program, engaging 200+ stakeholders across academic institutions and documenting platform feedback in 57 daily and 7 weekly reports — an early sign that I default to writing things down and tracking what works.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Experience</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="job">
+      <div class="job-meta">
+        <div class="job-org">PRISM (OYO)</div>
+        <div class="job-role">Service Specialist, Business Management Trainee</div>
+        <div class="job-date">Apr 2025 — May 2026</div>
+      </div>
+      <div class="job-body">
+        <ul>
+          <li>Managed a portfolio of <strong>14+ key accounts</strong> with a Net Realized Value of over <strong>₹37.2 lakhs</strong>, driving operational efficiency across the book.</li>
+          <li>Built partnerships with <strong>20+ stakeholders</strong> (property owners, operators) and trained <strong>30+ staff</strong> including property managers and executives.</li>
+          <li>Reduced negative review rate from <strong>10% to 4%</strong>, and OTA negative review rate from <strong>30% to 10%</strong>, stabilizing performance across 12+ online platforms plus offline repeat-business revenue.</li>
+          <li>Owned and optimized the <strong>Arrival Calling funnel</strong>, lifting calling conversion to <strong>40%+</strong> with a direct impact on occupancy and revenue.</li>
+          <li>Spearheaded the <strong>first OYO Business Accelerator (OBA) rating conversion</strong> in the Goa hub and built <strong>30+ travel agent partnerships</strong>, strengthening demand generation and B2B sales.</li>
+          <li>Generated <strong>5+ high-value leads</strong> for Business Development, contributing directly to pipeline and new revenue streams.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-meta">
+        <div class="job-org">Indian School of Business</div>
+        <div class="job-role">Intern, BIPP</div>
+        <div class="job-date">Apr 2024 — May 2024</div>
+      </div>
+      <div class="job-body">
+        <ul>
+          <li>Engaged <strong>200+ key stakeholders</strong> across educational institutions — deans, librarians, HoDs, faculty — to expand outreach for India Data Portal 2.0.</li>
+          <li>Organized and led <strong>3 workshops</strong> demonstrating IDP 2.0's functionality, increasing hands-on user engagement and comprehension.</li>
+          <li>Contributed to the IDP user manual and produced <strong>57 daily and 7 weekly reports</strong> tracking platform capability and user feedback.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Academic Projects</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-year">2024</div>
+        <h4>Valuation Project</h4>
+        <p>Evaluated company growth, product portfolio and competitive landscape, analyzing financial data through ProwessIQ and Bloomberg for ratio analysis and DCF-based intrinsic valuation.</p>
+      </div>
+      <div class="proj-card">
+        <div class="proj-year">2024</div>
+        <h4>Finlatics Derivative Markets EP</h4>
+        <p>Explored derivatives, futures and options markets, applying Put-Call Parity and Binomial Option Pricing to build strategic investment and allocation recommendations.</p>
+      </div>
+      <div class="proj-card">
+        <div class="proj-year">2023</div>
+        <h4>Finlatics Financial Markets EP</h4>
+        <p>Conducted automotive sector and company analysis using Porter's Five Forces, managing virtual portfolios via EPS, ROE and ROCE evaluation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Education & Certifications</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="ed-cert-grid">
+      <div>
+        <div class="ed-row">
+          <span class="ed-year">2023–25</span>
+          <span class="ed-deg">PGDM, Finance (Minor: Marketing)<span class="ed-school">Goa Institute of Management</span></span>
+          <span class="ed-score">63.38</span>
+        </div>
+        <div class="ed-row">
+          <span class="ed-year">2014–17</span>
+          <span class="ed-deg">B.Sc (Hons.) Mathematics<span class="ed-school">Jadavpur University</span></span>
+          <span class="ed-score">60.17</span>
+        </div>
+        <div class="ed-row">
+          <span class="ed-year">2012–14</span>
+          <span class="ed-deg">HSC<span class="ed-school">WB Council of Higher Secondary Education</span></span>
+          <span class="ed-score">87.8</span>
+        </div>
+        <div class="ed-row">
+          <span class="ed-year">2011–12</span>
+          <span class="ed-deg">SSC<span class="ed-school">WB Board of Secondary Education</span></span>
+          <span class="ed-score">87.71</span>
+        </div>
+      </div>
+      <div>
+        <div class="cert-item">
+          <span class="cert-mark"></span>
+          <p><strong>Agoda Gold Circle Award, 2025</strong>Portfolio excellence — awarded to only 3 OYO properties across India.</p>
+        </div>
+        <div class="cert-item">
+          <span class="cert-mark"></span>
+          <p><strong>Certificate of Excellence, Sept 2025</strong>Outstanding performance in PPNS% control, Service Specialist, Goa.</p>
+        </div>
+        <div class="cert-item">
+          <span class="cert-mark"></span>
+          <p><strong>INSPIRE Scholarship, 2014</strong>Dept. of Science & Technology, Govt. of India — top 1% of Class XII statewide.</p>
+        </div>
+        <div class="cert-item">
+          <span class="cert-mark"></span>
+          <p><strong>Introduction to Spreadsheets and Models</strong>University of Pennsylvania, via Coursera, 2023.</p>
+        </div>
+        <div class="cert-item">
+          <span class="cert-mark"></span>
+          <p><strong>Learning Excel: Data Analysis</strong>LinkedIn Learning, 2024.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-title">Open to <em>Back Office</em> and account management roles — let's talk.</div>
+    <div class="contact-row">
+      <a class="contact-pill" href="mailto:atreyeedatta7@gmail.com">✉ atreyeedatta7@gmail.com</a>
+      <a class="contact-pill" href="tel:+918918220184">☎ +91 89182 20184</a>
+      <span class="contact-pill">📍 Kalyani, West Bengal — willing to relocate</span>
+    </div>
+    <div class="foot-bottom">
+      <span>Atreyee Datta — Service Specialist · PGDM · B.Sc (Hons.)</span>
+      <span>Updated June 2026</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
